@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Noah Real Estate | Foreman Job Application</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Apply for Foreman Job Opportunity at Noah Real Estate. Construction trades, English & Amharic. Responsive, secure application.">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Noto+Sans+Ethiopic:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --main-color: #05445e;
+      --accent: #189ab4;
+      --highlight: #FFD700;
+      --bg-light: #f6f9fa;
+      --error: #e74c3c;
+      --success: #27ae60;
+    }
+    html {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+    *, *:before, *:after {
+      box-sizing: inherit;
+    }
+    body {
+      font-family: 'Montserrat', 'Noto Sans Ethiopic', Arial, sans-serif;
+      background: var(--bg-light);
+      margin: 0;
+      color: #222;
+      min-height: 100vh;
+      font-size: 1rem;
+    }
+    header {
+      background: linear-gradient(90deg, var(--main-color) 65%, var(--accent));
+      color: #fff;
+      padding: 2rem 1rem 1rem 1rem;
+      text-align: center;
+      position: relative;
+      border-radius: 0 0 22px 22px;
+    }
+    .company-logo {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-weight: 700;
+      font-size: 2.1rem;
+      color: var(--highlight);
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5em;
+    }
+    .lang-switch {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.5rem;
+      background: #fff;
+      color: var(--main-color);
+      border-radius: 5px;
+      border: none;
+      padding: 0.2em 0.8em;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s;
+      z-index: 2;
+      box-shadow: 0 2px 8px rgba(5,68,94,.13);
+    }
+    .lang-switch:hover {
+      color: #fff;
+      background: var(--main-color);
+    }
+    header h1 {
+      margin: 0 0 0.4em;
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    header p {
+      margin: 0 0 0.7em;
+      font-size: 1.09rem;
+      font-weight: 500;
+    }
+    .highlight {
+      color: var(--highlight);
+      font-weight: bold;
+    }
+    .container {
+      max-width: 740px;
+      margin: 2rem auto;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 32px rgba(5, 68, 94, 0.12);
+      padding: 2rem 1.5rem;
+      width: 95%;
+    }
+    .section-title {
+      color: var(--main-color);
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: .5px;
+    }
+    .alert, .deadline {
+      background: #fffbea;
+      color: var(--error);
+      border-left: 5px solid var(--error);
+      padding: 0.7em 1em;
+      border-radius: 6px;
+      margin-bottom: 1em;
+      font-size: 1.08em;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+    .deadline {
+      color: var(--main-color);
+      border-color: var(--main-color);
+      background: #e0f7fa;
+      font-size: 1.09em;
+      margin-top: 1.3em;
+    }
+    ul.benefits {
+      padding-left: 1.5em;
+      margin-bottom: 1.5em;
+    }
+    ul.benefits li {
+      margin-bottom: 0.5em;
+      font-size: 1.06em;
+    }
+    form {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15em;
+    }
+    label {
+      font-weight: 500;
+      margin-bottom: .4em;
+      color: var(--main-color);
+      display: block;
+      font-size: 1.04em;
+    }
+    .amharic {
+      font-family: 'Noto Sans Ethiopic', Arial, sans-serif;
+      font-size: .98em;
+      color: #222;
+      letter-spacing: 0.05em;
+      font-weight: 500;
+    }
+    input, select, button, textarea {
+      font-family: inherit;
+      font-size: 1em;
+      border: 1.5px solid #b8c6db;
+      border-radius: 6px;
+      padding: 0.7em .8em;
+      transition: border 0.2s;
+      background: #f8f8fb;
+      outline: none;
+      box-sizing: border-box;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+    input[type="file"] {
+      font-size: 1em;
+      padding: 0.4em 0.1em;
+      background: none;
+      border: none;
+    }
+    button[type="submit"] {
+      background: var(--main-color);
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      margin-top: 0.5em;
+      padding: 0.8em 0;
+      border-radius: 8px;
+      transition: background 0.2s;
+      font-size: 1.1em;
+    }
+    button[type="submit"]:hover {
+      background: var(--accent);
+    }
+    .note {
+      color: #888;
+      font-size: 0.98em;
+      margin-top: -0.4em;
+      margin-bottom: 0.4em;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+    .error-message {
+      color: var(--error);
+      font-size: .97em;
+      margin-top: 0.2em;
+      display: none;
+    }
+    .success-message {
+      color: var(--success);
+      font-size: 1.13em;
+      margin-top: 1em;
+      text-align: center;
+      font-weight: 600;
+    }
+    .eng, .amh { display: block; }
+    .amh { display: none; }
+
+    /* Responsive design */
+    @media (max-width: 850px) {
+      .container { max-width: 99vw; }
+    }
+    @media (max-width: 600px) {
+      .container {
+        padding: 1.1rem 0.3rem;
+        border-radius: 14px;
+      }
+      header {
+        padding: 1.1rem 0.3rem 0.6rem 0.3rem;
+        border-radius: 0 0 17px 17px;
+      }
+      header h1, .company-logo {
+        font-size: 1.2rem;
+      }
+      .lang-switch {
+        right: 0.7rem;
+        top: 0.7rem;
+        font-size: .98em;
+        padding: 0.17em 0.7em;
+      }
+      .section-title {
+        font-size: 1.08rem;
+      }
+      ul, ol {
+        padding-left: 1.1em;
+      }
+      .alert, .deadline {
+        font-size: 1em;
+        padding: 0.65em 0.7em;
+      }
+      input, select, button, textarea {
+        font-size: 0.97em;
+        padding: 0.6em 0.7em;
+      }
+      label {
+        font-size: 1em;
+      }
+    }
+    @media (max-width: 400px) {
+      header, .container {
+        padding-left: 0.1rem;
+        padding-right: 0.1rem;
+      }
+      .container {
+        border-radius: 8px;
+      }
+      header {
+        border-radius: 0 0 10px 10px;
+      }
+      .lang-switch {
+        font-size: 0.93em;
+        right: 0.4rem;
+        top: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="company-logo">Noah Real Estate</div>
+    <button class="lang-switch" id="lang-btn" aria-label="Switch language">አማ/EN</button>
+    <h1 class="eng">Foreman Job Opportunity</h1>
+    <h1 class="amh amharic">የፎርማን ስራ ዕድል</h1>
+    <p class="eng">
+      <span class="highlight">Now Hiring!</span> Talented Foremen for Various Construction Trades:<br>
+      <span style="font-size:.98em;">Concrete, Road & Civil, Bar Bending, Plumbing, Masonry, Carpentry, Electrical, Site Management & more.</span>
+    </p>
+    <p class="amh amharic">
+      <span class="highlight">አሁን ተመዝገቡ!</span> በተለያዩ የህንፃ ስራዎች ውስጥ የተሟሉ ፎርማኔዎች እንፈልጋለን፡፡<br>
+      <span style="font-size:.97em;">ኮንክሪት ዎርክ፣ ሮድ እና ሲቪል ዎርክ፣ ባር ቤንዲንግ፣ ፕላምቢንግ፣ ማሰነሪ ዎርክ፣ ካርፔንተሪ፣ ኤሌክትሪክ ዎርክ፣ ሳይት ማኔጅመንት እና ሌሎችም...</span>
+    </p>
+    <div class="eng" style="font-size:1.1em;">
+      <strong>Salary:</strong> <span class="highlight">15,000 ETB</span> (starting)<br>
+      <strong>Allowances:</strong> House: 1,000 ETB &middot; Transport: 1,000 ETB<br>
+      <span style="color:var(--highlight);">&rarr; Salary increments & more benefits based on performance!</span>
+    </div>
+    <div class="amh amharic" style="font-size:1.08em;">
+      <strong>ደመወዝ፡</strong> <span class="highlight">15,000 ብር</span> (መጀመሪያ)<br>
+      <strong>ተጨማሪ አበል፡</strong> የቤት ኪራይ: 1,000 ብር &nbsp;·&nbsp; ትራንስፖርት: 1,000 ብር<br>
+      <span style="color:var(--highlight);">&rarr; ደመወዝ በአፈጻጸም ላይ በመመልከት ይጨምራል፡፡ የተጨማሪ ጥቅሞችም አሉ።</span>
+    </div>
+  </header>
+  <div class="container">
+    <div class="alert eng">
+      <strong>Important:</strong><br>
+      - Apply only if you have a <span class="highlight">valid, unexpired, or updated COC</span> (National Qualification/Temporary National Certificate).<br>
+      - <span class="highlight">Applicants must have graduated from a Polytechnic College (not University).</span>
+    </div>
+    <div class="alert amh amharic">
+      <strong>አስፈላጊ፡</strong><br>
+      - <span class="highlight">የተቀበላቸው ሙያ ማረጋገጫ (COC)</span> የተዘረዘረ ወይም የታደሰ መሆኑ አስፈላጊ ነው፡፡<br>
+      - <span class="highlight">ለመሙያው በፖሊቴኒክ ኮሌጅ የተመረቁ አመልካቾች ብቻ (ከዩኒቨርሲቲ አይደሉም)</span>
+    </div>
+
+    <div>
+      <div class="section-title eng">Available Fields & Levels</div>
+      <div class="section-title amh amharic">የሚገኙ መስኮችና ደረጃዎች</div>
+      <ul class="eng">
+        <li>Concrete Work <strong>(Levels: II, III, IV, V+)</strong></li>
+        <li>Road and Civil Work <strong>(Levels: II, III, IV, V+)</strong></li>
+        <li>Bar Bending & Concrete Work <strong>(Levels: II, III, IV, V+)</strong></li>
+        <li>Plumbing Work <strong>(Levels: II, III, IV, V+)</strong></li>
+        <li>Masonry Work <strong>(Levels: II, III, IV, V+)</strong></li>
+        <li>Carpentry & Joinery Work <strong>(Levels: II, III, IV, V+)</strong></li>
+        <li>Onsite Road Construction & Maintenance Mgmt <strong>(Levels: II, III, IV, V+)</strong></li>
+        <li>Onsite Building Construction <strong>(Levels: II, III, IV, V+)</strong></li>
+        <li>Building Electrical Installation <strong>(Levels: II, III, IV, V+)</strong></li>
+        <li><em>And many more construction trades...</em></li>
+      </ul>
+      <ul class="amh amharic">
+        <li>ኮንክሪት ዎርክ <strong>(ደረጃዎች: II, III, IV, V+)</strong></li>
+        <li>ሮድ እና ሲቪል ዎርክ <strong>(ደረጃዎች: II, III, IV, V+)</strong></li>
+        <li>ባር ቤንዲንግ እና ኮንክሪት ዎርክ <strong>(ደረጃዎች: II, III, IV, V+)</strong></li>
+        <li>ፕላምቢንግ ዎርክ <strong>(ደረጃዎች: II, III, IV, V+)</strong></li>
+        <li>ማሰነሪ ዎርክ <strong>(ደረጃዎች: II, III, IV, V+)</strong></li>
+        <li>ካርፔንተሪ እና ጄነሪ ዎርክ <strong>(ደረጃዎች: II, III, IV, V+)</strong></li>
+        <li>ሳይት ሮድ ኮንስትራክሽን እና ማኔተናንስ ማኔጅመንት <strong>(ደረጃዎች: II, III, IV, V+)</strong></li>
+        <li>ሳይት ቢልዲንግ ኮንስትራክሽን <strong>(ደረጃዎች: II, III, IV, V+)</strong></li>
+        <li>ቢልዲንግ ኤሌክትሪካል ኢንስታሌሽን <strong>(ደረጃዎች: II, III, IV, V+)</strong></li>
+        <li><em>እና ብዙ ሌሎች የኮንስትራክሽን ስራዎች...</em></li>
+      </ul>
+      <div class="section-title eng">Benefits & Growth</div>
+      <div class="section-title amh amharic">ጥቅሞችና እድገት</div>
+      <ul class="benefits eng">
+        <li>Attractive starting salary with performance-based increments.</li>
+        <li>House rental allowance: <strong>1,000 ETB/month</strong></li>
+        <li>Transportation allowance: <strong>1,000 ETB/month</strong></li>
+        <li>Other benefits to be discussed during the interview.</li>
+        <li>Continuous professional development & career growth.</li>
+      </ul>
+      <ul class="benefits amh amharic">
+        <li>የሚገባው ደመወዝ እና በአፈጻጸም ላይ የሚጨመር።</li>
+        <li>የቤት ኪራይ አበል: <strong>1,000 ብር/ወር</strong></li>
+        <li>የትራንስፖርት አበል: <strong>1,000 ብር/ወር</strong></li>
+        <li>ሌሎች ጥቅሞች በቃለ መጠይቅ ላይ ይታወቃሉ።</li>
+        <li>የሙያ ትውልድ እና አስፈላጊ ዕድገት፡፡</li>
+      </ul>
+      <p class="deadline eng">Application Deadline: <strong>September 26, 2025</strong></p>
+      <p class="deadline amh amharic">የመያዣ ጊዜ፡ <strong>ጥቅምት 16, 2018 ዓ.ም (September 26, 2025)</strong></p>
+      <p class="eng" style="color:var(--accent);font-weight:600;">Hurry up! <span style="color:var(--error);font-weight:700;">Limited positions available</span>.</p>
+      <p class="amh amharic" style="color:var(--accent);font-weight:600;">አሁኑኑ ይመዝገቡ! <span style="color:var(--error);font-weight:700;">ቦታ የተገደበ ነው።</span></p>
+    </div>
+
+    <form id="foreman-form" enctype="multipart/form-data" method="POST" action="https://getform.io/f/allqeqpa">
+      <div class="section-title eng" style="margin-bottom:0.4em;">Application Form</div>
+      <div class="section-title amh amharic" style="margin-bottom:0.4em;">የማመልከቻ ቅፅ</div>
+      <div class="note eng">All fields are <strong>mandatory</strong>. Please upload clear, original scanned documents. <span style="color:var(--main-color)">Max file size: 10MB</span></div>
+      <div class="note amh amharic">ሁሉም መስኮች <strong>አስፈላጊ ናቸው፡፡</strong> ግልጽና የተሟሉ ዶክመንቶችን ያስገቡ፡፡ <span style="color:var(--main-color)">ከፍተኛ መጠን: 10MB</span></div>
+      <div class="form-group">
+        <label for="fullname">
+          Full Name <span class="amharic">(ሙሉ ስም)</span>
+        </label>
+        <input type="text" id="fullname" name="Full Name (ሙሉ ስም)" required autocomplete="name" placeholder="Enter your full name / ሙሉ ስም ይስጡ">
+        <span class="error-message" id="error-name"></span>
+      </div>
+      <div class="form-group">
+        <label for="phone">
+          Phone Number <span class="amharic">(ስልክ ቁጥር)</span>
+        </label>
+        <input type="tel" id="phone" name="Phone Number (ስልክ ቁጥር)" required pattern="[0-9+\s\-]{8,20}" autocomplete="tel" placeholder="e.g. +251912345678 / የስልክ ቁጥር ያስገቡ">
+        <span class="error-message" id="error-phone"></span>
+      </div>
+      <div class="form-group">
+        <label for="field">
+          Field of Study / Trade <span class="amharic">(የትምህርት መስክ/ሙያ)</span>
+        </label>
+        <select id="field" name="Field of Study (የትምህርት መስክ)" required>
+          <option value="">-- Select Field / መስክ ይምረጡ --</option>
+          <option>Concrete Work (ኮንክሪት ዎርክ)</option>
+          <option>Road and Civil Work (ሮድ እና ሲቪል ዎርክ)</option>
+          <option>Bar Bending and Concrete Work (ባር ቤንዲንግ እና ኮንክሪት ዎርክ)</option>
+          <option>Plumbing Work (ፕላምቢንግ ዎርክ)</option>
+          <option>Masonry Work (ማሰነሪ ዎርክ)</option>
+          <option>Carpentry and Joinery Work (ካርፔንተሪ እና ጄነሪ ዎርክ)</option>
+          <option>Onsite Road Construction and Maintenance Management (ሳይት ሮድ ኮንስትራክሽን እና ማኔተናንስ ማኔጅመንት)</option>
+          <option>Onsite Building Construction (ሳይት ቢልዲንግ ኮንስትራክሽን)</option>
+          <option>Building Electrical Installation (ቢልዲንግ ኤሌክትሪካል ኢንስታሌሽን)</option>
+          <option>Other (Specify in Comments below) / ሌላ (በተጨማሪ መረጃ ይግለጹ)</option>
+        </select>
+        <span class="error-message" id="error-field"></span>
+      </div>
+      <div class="form-group">
+        <label for="level">
+          Qualification Level <span class="amharic">(የብቃት ደረጃ)</span>
+        </label>
+        <select id="level" name="Qualification Level (የብቃት ደረጃ)" required>
+          <option value="">-- Select Level / ደረጃ ይምረጡ --</option>
+          <option value="II">II (ሁለት)</option>
+          <option value="III">III (ሶስት)</option>
+          <option value="IV">IV (አራት)</option>
+          <option value="V">V or above (አምስት ወይም ከዚህ በላይ)</option>
+        </select>
+        <span class="error-message" id="error-level"></span>
+      </div>
+      <div class="form-group">
+        <label for="certificate">
+          Training Completion Certificate <span class="amharic">(የስልጠና የተጠናቀቀነት ማረጋገጫ)</span>
+          <span style="color:#888;font-weight:400;">(PDF/JPG/PNG, max 10MB)</span>
+        </label>
+        <input type="file" id="certificate" name="Training Certificate (የስልጠና ማረጋገጫ)" accept=".pdf,.jpg,.jpeg,.png" required>
+        <span class="error-message" id="error-certificate"></span>
+      </div>
+      <div class="form-group">
+        <label for="coc">
+          COC (National Qualification/Temporary National Certificate) <span class="amharic">(COC ወይም የብሔራዊ ብቃት ማረጋገጫ)</span>
+          <span style="color:#888;font-weight:400;">(PDF/JPG/PNG, max 10MB)</span>
+        </label>
+        <input type="file" id="coc" name="COC Certificate (COC ማረጋገጫ)" accept=".pdf,.jpg,.jpeg,.png" required>
+        <span class="error-message" id="error-coc"></span>
+      </div>
+      <div class="form-group">
+        <label for="photo">
+          Passport Size Photo <span class="amharic">(የፓስፖርት ፎቶ)</span>
+          <span style="color:#888;font-weight:400;">(JPG/PNG/PDF, max 10MB)</span>
+        </label>
+        <input type="file" id="photo" name="Passport Photo (የፓስፖርት ፎቶ)" accept=".jpg,.jpeg,.png,.pdf" required>
+        <span class="error-message" id="error-photo"></span>
+      </div>
+      <div class="form-group">
+        <label for="nationalid-front">
+          National ID (Front Side) <span class="amharic">(የብሔራዊ መታወቂያ ፊት)</span>
+          <span style="color:#888;font-weight:400;">(JPG/PNG/PDF, max 10MB)</span>
+        </label>
+        <input type="file" id="nationalid-front" name="National ID Front (መታወቂያ ፊት)" accept=".jpg,.jpeg,.png,.pdf" required>
+        <span class="error-message" id="error-id-front"></span>
+      </div>
+      <div class="form-group">
+        <label for="nationalid-back">
+          National ID (Back Side) <span class="amharic">(የብሔራዊ መታወቂያ ኋላ)</span>
+          <span style="color:#888;font-weight:400;">(JPG/PNG/PDF, max 10MB)</span>
+        </label>
+        <input type="file" id="nationalid-back" name="National ID Back (መታወቂያ ኋላ)" accept=".jpg,.jpeg,.png,.pdf" required>
+        <span class="error-message" id="error-id-back"></span>
+      </div>
+      <div class="form-group">
+        <label for="comments">
+          Other Comments / Specify Field (optional) <span class="amharic">(ተጨማሪ ማብራሪያ/መስክ ይግለጹ ከሆነ)</span>
+        </label>
+        <textarea id="comments" name="Comments (ተጨማሪ ማብራሪያ)" rows="2" placeholder="Any extra information (optional) / ተጨማሪ መረጃ"></textarea>
+      </div>
+      <button type="submit" id="submit-btn">
+        <span class="eng">Apply Now</span>
+        <span class="amh amharic">አሁኑኑ ይመዝገቡ</span>
+      </button>
+      <div class="success-message" id="success-message" style="display:none;">
+        <span class="eng">Your application was submitted successfully!<br>Thank you for applying. We will contact shortlisted candidates.</span>
+        <span class="amh amharic">የእርስዎ ማመልከቻ በተሳካ ሁኔታ ተሰጥቷል፡፡<br>እናመሰግናለን፡፡ የተመረጡ አመልካቾች በቅርቡ ይነገራሉ፡፡</span>
+      </div>
+    </form>
+  </div>
+  <script>
+    // Language toggle
+    const langBtn = document.getElementById('lang-btn');
+    let langAmh = false; // Default to English
+    langBtn.addEventListener('click', function(e) {
+      langAmh = !langAmh;
+      document.querySelectorAll('.eng').forEach(e => e.style.display = langAmh ? 'none' : 'block');
+      document.querySelectorAll('.amh').forEach(e => e.style.display = langAmh ? 'block' : 'none');
+      langBtn.textContent = langAmh ? 'EN/አማ' : 'አማ/EN';
+      document.documentElement.lang = langAmh ? 'am' : 'en';
+    });
+
+    // Helper for file size and type validation
+    function validateFile(input, maxSizeMB, allowedTypes) {
+      if (!input.files.length) return "This file is required.";
+      const file = input.files[0];
+      if (file.size > maxSizeMB * 1024 * 1024) {
+        return "File size exceeds " + maxSizeMB + "MB.";
+      }
+      const ext = file.name.split('.').pop().toLowerCase();
+      if (!allowedTypes.includes(ext)) {
+        return "Invalid file type.";
+      }
+      return "";
+    }
+
+    // Form validation
+    document.getElementById('foreman-form').addEventListener('submit', function(e) {
+      let valid = true;
+
+      // Name
+      const name = document.getElementById('fullname');
+      const errName = document.getElementById('error-name');
+      if (!name.value.trim()) {
+        errName.textContent = langAmh ? "ሙሉ ስም አስፈላጊ ነው።" : "Full name is required.";
+        errName.style.display = "block";
+        valid = false;
+      } else {
+        errName.style.display = "none";
+      }
+
+      // Phone
+      const phone = document.getElementById('phone');
+      const errPhone = document.getElementById('error-phone');
+      const phonePattern = /^[0-9+\s\-]{8,20}$/;
+      if (!phone.value.trim()) {
+        errPhone.textContent = langAmh ? "ስልክ ቁጥር አስፈላጊ ነው።" : "Phone number is required.";
+        errPhone.style.display = "block";
+        valid = false;
+      } else if (!phonePattern.test(phone.value.trim())) {
+        errPhone.textContent = langAmh ? "ትክክለኛ የስልክ ቁጥር ያስገቡ።" : "Enter a valid phone number.";
+        errPhone.style.display = "block";
+        valid = false;
+      } else {
+        errPhone.style.display = "none";
+      }
+
+      // Field
+      const field = document.getElementById('field');
+      const errField = document.getElementById('error-field');
+      if (!field.value) {
+        errField.textContent = langAmh ? "የትምህርት መስክ ይምረጡ።" : "Select your field of study/trade.";
+        errField.style.display = "block";
+        valid = false;
+      } else {
+        errField.style.display = "none";
+      }
+
+      // Level
+      const level = document.getElementById('level');
+      const errLevel = document.getElementById('error-level');
+      if (!level.value) {
+        errLevel.textContent = langAmh ? "የብቃት ደረጃ ይምረጡ።" : "Select your qualification level.";
+        errLevel.style.display = "block";
+        valid = false;
+      } else {
+        errLevel.style.display = "none";
+      }
+
+      // Certificates & IDs
+      const fileChecks = [
+        {id: 'certificate', max: 10, types: ['pdf','jpg','jpeg','png'], errorId: 'error-certificate'},
+        {id: 'coc', max: 10, types: ['pdf','jpg','jpeg','png'], errorId: 'error-coc'},
+        {id: 'photo', max: 10, types: ['pdf','jpg','jpeg','png'], errorId: 'error-photo'},
+        {id: 'nationalid-front', max: 10, types: ['pdf','jpg','jpeg','png'], errorId: 'error-id-front'},
+        {id: 'nationalid-back', max: 10, types: ['pdf','jpg','jpeg','png'], errorId: 'error-id-back'}
+      ];
+      for (let f of fileChecks) {
+        const input = document.getElementById(f.id);
+        const error = document.getElementById(f.errorId);
+        const message = validateFile(input, f.max, f.types);
+        if (message) {
+          error.textContent = langAmh
+            ? (message === "This file is required." ? "ይህ ፋይል አስፈላጊ ነው።" : message)
+            : message;
+          error.style.display = "block";
+          valid = false;
+        } else {
+          error.style.display = "none";
+        }
+      }
+
+      if (!valid) {
+        e.preventDefault();
+        window.scrollTo({top: document.getElementById('foreman-form').offsetTop - 70, behavior: 'smooth'});
+        return;
+      }
+
+      // Show a loading state (optional) or disable button
+
+      // On successful submission, show success message (for demo, as actual submission will reload page)
+      document.getElementById('foreman-form').style.display = 'none';
+      document.getElementById('success-message').style.display = 'block';
+      // Remove this if you want the form to submit to Getform and reload
+      e.preventDefault();
+    });
+  </script>
+</body>
+</html>
